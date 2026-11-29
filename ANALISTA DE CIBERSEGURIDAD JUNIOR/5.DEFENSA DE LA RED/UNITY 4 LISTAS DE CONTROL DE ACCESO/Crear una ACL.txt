@@ -1,0 +1,41 @@
+🎯Creando una ACL
+
+Todas las listas de control de acceso (ACL) deben planificarse. Sin embargo, esto es especialmente cierto para las ACL que requieren varias entradas de control de acceso (ACE).
+
+Al configurar una ACL compleja, se sugiere que:
+
+Utilice un editor de texto y escriba los detalles de la política que se va a implementar.
+Agregue los comandos de configuración del IOS para realizar esas tareas.
+Incluya comentarios para documentar la ACL.
+Copie y pegue los comandos en el dispositivo.
+Pruebe siempre exhaustivamente una ACL para asegurarse de que aplica correctamente la política deseada.
+
+
+✴️En ACL se encuentran -> las sintaxis numeradas: 
+Router(config)# access-list access-list-number {deny | permit | remark text} source [source-wildcard] [log]
+
+☣️Sintaxis ACL Ipv4 estandar con nombre -> Router(config)# ip access-list standard access-list-name
+R1(config-std-nacl)# ?
+Standard Access List configuration commands:
+  <1-2147483647> Sequence Number
+  default        Set a command to its defaults
+  deny           Specify packets to reject
+  exit           Exit from access-list configuration mode
+  no             Negate a command or set its defaults
+  permit         Specify packets to forward
+  remark         Access li
+ 
+🎯Sintaxis de ACL extendida numerada: Router(config)# access-list access-list-number {deny | permit | remark text} protocol source source-wildcard [ operator {port}] destination destination-wildcard [operator {port}] [established] [log]
+
+El comando para aplicar una ACL extendida de IPv4 a una interfaz es el mismo que el comando utilizado para las ACL estándar de IPv4.
+
+Router(config-if)# ip access-group {access-list-number | access-list-name} {in | out}
+
+Para eliminar la ACL del router utilice el comando de configuración global no access-list.
+  
+🎑Opciones de protocolo
+Los cuatro protocolos resaltados son las opciones más populares.
+
+Nota: Utilice la tecla ? para obtener ayuda cuando introduzca una ACE compleja.
+
+Nota: Si un protocolo de Internet no aparece en la lista, se puede especificar el número de protocolo IP. Por ejemplo, el número de protocolo ICMP es 1, TCP es 6 y UDP es 17.
