@@ -39,3 +39,18 @@ Los cuatro protocolos resaltados son las opciones más populares.
 Nota: Utilice la tecla ? para obtener ayuda cuando introduzca una ACE compleja.
 
 Nota: Si un protocolo de Internet no aparece en la lista, se puede especificar el número de protocolo IP. Por ejemplo, el número de protocolo ICMP es 1, TCP es 6 y UDP es 17.
+
+Y para los puertos que no tienen definicion o nombre, se les coloca el numero como SSH y HTTPS.
+
+🎩ACL extendida establecida por TCP-> aqui tcp puede realizar servicio basico de firewall stateful utilizando la palabra clave TCP established.
+
+¿Qué hace established?
+
+Permite que entren respuestas a conexiones TCP, pero frena los intentos de iniciar una conexión desde fuera.
+Imagina un portero que deja entrar solo a quien trae una contraseña de regreso. Es como si dijera: «si pareces una respuesta, pasa».
+
+PC1 ──── pide una página ───────>  Servidor web
+PC1 <─── respuesta ✅ ───────────  Servidor web
+PC1 <─── conexión nueva ❌ ──────  Externo
+
+

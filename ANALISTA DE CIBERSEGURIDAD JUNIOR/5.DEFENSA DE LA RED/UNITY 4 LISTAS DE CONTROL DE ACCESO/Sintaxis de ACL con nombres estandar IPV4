@@ -1,0 +1,60 @@
+🧑🏻‍🎤Sintaxis de ACL con Nombres IPv4
+
+Estos son las configuraciones que se realizan porque aveces se pueden cometer errores, como ejemplo se queria denegar la 192 y se coloco la 19
+
+R1# show run | section access-list
+access-list 1 deny 19.168.10.10
+access-list 1 permit 192.168.10.0 0.0.0.255
+R1#
+
+R1(config)# no access-list 1
+R1(config)#
+R1(config)# access-list 1 deny 19.168.10.10
+R1(config)# access-list 1 permit 192.168.10.0 0.0.0.255
+R1(config)#
+
+R1# show access-lists
+Standard IP access list 1
+   10 deny 19.168.10.10
+   20 permit 192.168.10.0, wildcard bits 0.0.0.255
+R1#
+
+R1# conf t
+R1(config)# ip access-list standard 1
+R1(config-std-nacl)# no 10
+R1(config-std-nacl)# 10 deny host 192.168.10.10
+R1(config-std-nacl)# end
+R1# show access-lists
+Standard IP access list 1
+   10 deny 192.168.10.10
+   20 permit 192.168.10.0, wildcard bits 0.0.0.255
+R1#
+
+
+Utilice el comando show access-lists para verificar las ACL configuradas.
+
+R1#show access-lists
+Standard IP access list 1
+    10 deny 19.168.10.10
+    20 permit 192.168.10.0, wildcard bits 0.0.0.255
+Observe que ACE 10 es incorrecto y debe editarse. Ingrese al modo de configuración global y use ip access-list standard el comando para ACL 1.
+
+R1#ip access-list standard 1
+You must enter the exact and full command.
+
+R1#configure terminal
+R1(config)#ip access-list standard 1
+Se debe eliminar una ACE incorrecta y volver a introducirse. Retire el ACE con la secuencia número 10.
+
+R1(config-std-nacl)#no 10
+A continuación, vuelva a introducir el ACE correcto utilizando el número de secuencia 10 para denegar el acceso al host con la dirección IP 192.168.10.10 fuera de la LAN 1 y volver al modo EXEC privilegiado mediante el comando end.
+
+R1(config-std-nacl)#10 deny host 192.168.10.10
+R1(config-std-nacl)#end
+Compruebe la nueva entrada mediante el comando show access-lists.
+
+R1#show access-lists
+Standard IP access list 1
+    10 deny 192.168.10.10
+    20 permit 192.168.10.0, wildcard bits 0.0.0.255
+Ha modificado correctamente una ACL numerada IPv4 en R1.

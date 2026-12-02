@@ -1,0 +1,35 @@
+Una ACL tiene una o más entradas (ACE), también llamadas instrucciones.
+
+👽CREAR Y APLICAR
+- Se crea a nivel global y luego se aplica a una interfaz.
+- Solo se permite una ACL por interfaz, protocolo y dirección.
+
+🤺ORDEN
+- Se procesa de arriba hacia abajo.
+- Al primer acierto, se detiene.
+- Filtra de lo más específico a lo más general.
+  Ejemplo: deniega un host y luego permite todos los demás.
+- Las instrucciones nuevas se agregan al final.
+
+🔚FINAL DE LA ACL
+- Al final hay un "deny any" implícito: lo que no se permite, se bloquea.
+- No hace falta escribirlo. Escribirlo (deny ip any any) sirve para que
+  show access-lists muestre las coincidencias.
+
+🌯LÍMITE
+- Las ACL salientes no filtran paquetes generados por el propio router.
+
+🏁UBICACIÓN
+- Estándar: lo más cerca posible del DESTINO (solo ve el origen).
+- Extendida: lo más cerca posible del ORIGEN (así se bloquea antes).
+
+🌐Un ejemplo del orden:
+access-list 10 deny host 192.168.30.5
+access-list 10 permit any
+Primero se bloquea un equipo concreto y después se permite lo demás. Si inviertes las líneas, el permit any coincide primero y el deny nunca se aplica.
+
+🏁La ubicación se entiende así:
+- Estándar: solo mira el origen. Si la pones cerca del origen, puede bloquearlo hacia todos los destinos.
+- Extendida: puede filtrar con precisión, así que conviene ponerla cerca del origen para que el tráfico no recorra la red.
+
+
