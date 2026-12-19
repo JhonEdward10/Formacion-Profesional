@@ -33,3 +33,5 @@ Primero se bloquea un equipo concreto y después se permite lo demás. Si invier
 - Extendida: puede filtrar con precisión, así que conviene ponerla cerca del origen para que el tráfico no recorra la red.
 
 🧑🏻‍🎤La ACL SURFING se aplica al tráfico de entrada y la ACL BROWSING se aplica al tráfico de salida
+
+
