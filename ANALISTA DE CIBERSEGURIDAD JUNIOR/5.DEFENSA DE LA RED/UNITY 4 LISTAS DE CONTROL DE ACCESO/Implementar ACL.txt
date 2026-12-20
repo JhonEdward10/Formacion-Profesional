@@ -34,4 +34,4 @@ Primero se bloquea un equipo concreto y después se permite lo demás. Si invier
 
 🧑🏻‍🎤La ACL SURFING se aplica al tráfico de entrada y la ACL BROWSING se aplica al tráfico de salida
 
-
+🧑🏻‍💻El parametro log solo se utiliza para cuando la red esta bajo ataque y el administrador necesita saber quien 
