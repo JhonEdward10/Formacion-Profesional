@@ -36,4 +36,7 @@ Primero se bloquea un equipo concreto y después se permite lo demás. Si invier
 
 🧑🏻‍💻El parametro log solo se utiliza para cuando la red esta bajo ataque y el administrador necesita saber quien es.
 
-Las ACL se deben colocar lo mas cerca del origen y destino respectivamente, bien sea permitso o la denegacion, pero eso depende si se tiene o no control de las redes de origen y destino; o tambien dependen de factores que filtren el trafico que consuma el ancho de banda y por ultimo el factor de que tan facil sea la configuracion, puede que sea mas facil el ACL destino, pero el trafico que se utiliza es innecesario
+Las ACL se deben colocar lo mas cerca del origen y destino respectivamente, bien sea permiso o la denegacion, pero eso depende si se tiene o no control de las redes de origen y destino; o tambien dependen de factores que filtren el trafico que consuma el ancho de banda y por ultimo el factor de que tan facil sea la configuracion, puede que sea mas facil el ACL destino, pero el trafico que se utiliza es innecesario.
+
+🏁Mucho cuidado de 1 a 99 es ACL estandar
+de 100 a 199 es ACL extendida

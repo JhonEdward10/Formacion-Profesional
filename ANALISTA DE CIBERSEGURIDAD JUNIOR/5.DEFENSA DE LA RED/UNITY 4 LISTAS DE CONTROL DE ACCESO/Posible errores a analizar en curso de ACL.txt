@@ -1,0 +1,49 @@
+POSIBLES ERRORES EN EL EJERCICIO 4.5.11 (Evalúe las ACL extendidas)
+Curso: Defensa de la red, Cisco Networking Academy
+Escenario 2, ACL 104
+
+ACL:
+1. deny   tcp host 192.168.1.66 host 192.168.3.200 eq 80
+2. permit tcp host 192.168.1.77 host 192.168.3.75 eq 22
+3. deny   ip  192.168.1.0 0.0.0.255 192.168.3.0 0.0.0.255
+4. permit ip  192.168.1.0 0.0.0.255 192.168.4.0 0.0.0.255
+(implícita) deny ip any any
+
+ERROR 1: fila 192.168.1.66 -> 192.168.3.200, http
+- La clave del ejercicio dice: Permitir.
+- Según la ACL: Denegar.
+- Razón: la línea 1 coincide exactamente (tcp, mismo origen, mismo destino,
+  puerto 80 = http) y es un deny. Es la primera línea, así que decide.
+
+ERROR 2: fila 192.168.1.66 -> 192.168.167.3.75 (escrito 192.167.3.75), ssh
+- La clave del ejercicio dice: Permitir.
+- Según la ACL: Denegar.
+- Razón: el destino 192.167.3.75 no coincide con ninguna línea permit.
+  Cae en el deny implícito. Aunque fuera 192.168.3.75, la línea 3 lo
+  negaría, porque el origen está en 192.168.1.0/24.
+
+Método usado: recorrer la ACL de arriba hacia abajo; la primera línea que
+coincide decide; si ninguna coincide, se aplica el deny implícito.
+
+Pendiente: comprobarlo en Packet Tracer con una ACL real.
+
+POSIBLES ERRORES EN EL EJERCICIO 4.5.11 (Evalúe las ACL extendidas)
+Curso: Defensa de la red, Cisco Networking Academy
+
+ESCENARIO 2, ACL 104
+- Fila 192.168.1.66 -> 192.168.3.200 (http): la clave dice Permitir; según
+  la línea 1 (deny tcp host .1.66 host .3.200 eq 80) es Denegar.
+- Fila 192.168.1.66 -> 192.167.3.75 (ssh): la clave dice Permitir; ninguna
+  línea permit lo cubre, así que es Denegar (deny implícito).
+
+ESCENARIO 3, ACL 105
+- Fila 192.168.1.66 -> 192.168.2.75 (telnet): la clave dice Denegar; la
+  línea 4 (permit tcp host .1.66 192.168.2.0/24 eq 23) lo permite.
+- Fila 192.168.1.77 -> 192.168.2.75 (telnet): la clave dice Permitir; la
+  línea 4 solo admite el host .1.66, así que es Denegar.
+- Además, el enunciado dice "ACL 104" pero la lista mostrada es la 105.
+
+Lección: "host" = un solo equipo; una red con wildcard incluye a todos sus
+equipos. Primera coincidencia decide; si ninguna coincide, deny implícito.
+
+Llevas cuatro discrepancias en dos escenarios. Podrías aprovechar eso para el README de tu portafolio: no como queja, sino como ejemplo de verificación, diciendo cómo detectaste el error y lo razonaste.

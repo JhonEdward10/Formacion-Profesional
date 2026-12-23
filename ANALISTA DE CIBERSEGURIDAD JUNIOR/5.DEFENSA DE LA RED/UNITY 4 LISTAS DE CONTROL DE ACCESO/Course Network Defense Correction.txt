@@ -1,0 +1,6 @@
+Course: Network Defense, module 4.5.11 "Evaluate Extended ACLs", Scenario 2.
+For ACL 104, the answer key marks 192.168.1.66 -> 192.168.3.200 (http) as
+"Permit", but line 1 ("deny tcp host 192.168.1.66 host 192.168.3.200 eq 80")
+matches it exactly and denies it. The row 192.168.1.66 -> 192.167.3.75 (ssh)
+is also marked "Permit", but it matches no permit line, so the implicit deny
+applies.
