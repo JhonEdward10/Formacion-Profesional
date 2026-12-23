@@ -40,3 +40,9 @@ Las ACL se deben colocar lo mas cerca del origen y destino respectivamente, bien
 
 🏁Mucho cuidado de 1 a 99 es ACL estandar
 de 100 a 199 es ACL extendida
+
+
+🌐Nota se recomienda que ACL estandar siempre se coloque lo mas cerca del destino, porque siempre ella solo trabaja con el origen y la ACL extendida en su mayoria de veces siempre trabaja cerca del origen ya que ella trabaja con el origen, destino, protocolo, y los permisos.
+
+NO es un saco de fuerza pero si es recomendable.
+
